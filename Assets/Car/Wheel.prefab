@@ -279,6 +279,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3941862369785790450}
+  - component: {fileID: 9072987237685447254}
   m_Layer: 0
   m_Name: Wheel
   m_TagString: Untagged
@@ -303,3 +304,18 @@ Transform:
   - {fileID: 7146485082150855809}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9072987237685447254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8599358962818928176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e5242f72e1d7d243acd6d3252ba0a29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canSteer: 0
+  collider: {fileID: 4302321775336240329}
+  render: {fileID: 7146485082150855809}
