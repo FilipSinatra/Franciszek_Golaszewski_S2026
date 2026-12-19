@@ -77,12 +77,18 @@ public class PlayerTransformation : MonoBehaviour
             }
         }
 
+        movement.PreserveMomentumUntilLanding();
+
+        Vector2 savedVelocity = rb.velocity;
+
         transform.localScale = new Vector3(size, size, 1f);
         rb.position = newPosition;
 
         movement.moveSpeed = speed;
         movement.jumpForce = jump;
         rb.mass = mass;
+
+        rb.velocity = savedVelocity;
 
         CurrentForm = form;
     }
