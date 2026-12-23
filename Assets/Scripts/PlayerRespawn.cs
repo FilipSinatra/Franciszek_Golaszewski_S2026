@@ -2,22 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 
 public class PlayerRespawn : MonoBehaviour
 {
     public float deathHeight = -10f;
-    public TMP_Text resultText;
 
     private bool gameEnded;
     private bool isRestarting;
 
+    private LevelTimer levelTimer;
+    private ResultScreen resultScreen;
+
     void Start()
     {
-        if (resultText != null)
-        {
-            resultText.text = "";
-        }
+        levelTimer = FindObjectOfType<LevelTimer>();
+        resultScreen = FindObjectOfType<ResultScreen>();
     }
 
     void Update()
@@ -36,37 +35,29 @@ public class PlayerRespawn : MonoBehaviour
     public void Die()
     {
         if (gameEnded)
-        {
             return;
-        }
 
         StopPlayer();
 
-        GetComponentInChildren<SpriteRenderer>().color = Color.red;
+        GetComponentInChildren<SpriteRenderer>().color =
+            Color.red;
 
-        ShowResult("UMAR£EŒ!\nNacisnij R, aby sprobowac ponownie");
+        levelTimer?.FinishRun(false);
+        resultScreen?.ShowResult(false, levelTimer);
     }
 
     public void Win()
     {
         if (gameEnded)
-        {
             return;
-        }
 
         StopPlayer();
 
-        GetComponentInChildren<SpriteRenderer>().color = Color.green;
+        GetComponentInChildren<SpriteRenderer>().color =
+            Color.green;
 
-        ShowResult("UDA£O SIÊ!\nNacisnij R, aby zagrac ponownie");
-    }
-
-    void ShowResult(string message)
-    {
-        if (resultText != null)
-        {
-            resultText.text = message;
-        }
+        levelTimer?.FinishRun(true);
+        resultScreen?.ShowResult(true, levelTimer);
     }
 
     void StopPlayer()
@@ -85,9 +76,7 @@ public class PlayerRespawn : MonoBehaviour
     public void RestartLevel()
     {
         if (isRestarting)
-        {
             return;
-        }
 
         isRestarting = true;
 
