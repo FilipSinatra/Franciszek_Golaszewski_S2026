@@ -179,6 +179,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 82f72b88070cade449333486c483ed70, type: 3}
+--- !u!114 &207617760 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 851738461496706888, guid: cdbb0cfd13c3d454fb1c3457e9dfbd78, type: 3}
+  m_PrefabInstance: {fileID: 559363327}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0c49af0058ba1439a3504ae796cb8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &207617765 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3793340680086693279, guid: cdbb0cfd13c3d454fb1c3457e9dfbd78, type: 3}
@@ -541,7 +552,7 @@ PrefabInstance:
     - target: {fileID: 6700589412962795859, guid: f077639ba2e308747acaae112c468bee, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 207617760}
     - target: {fileID: 7200877172183134710, guid: f077639ba2e308747acaae112c468bee, type: 3}
       propertyPath: m_Color.b
       value: 0.34763253
