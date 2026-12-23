@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerTransformation : MonoBehaviour
 {
     public LayerMask obstacleLayer;
+    public ParticleSystem transformationEffect;
 
     public int CurrentForm { get; private set; } = 2;
 
@@ -91,5 +92,20 @@ public class PlayerTransformation : MonoBehaviour
         rb.velocity = savedVelocity;
 
         CurrentForm = form;
+
+        PlayTransformationEffect();
+    }
+
+    void PlayTransformationEffect()
+    {
+        if (transformationEffect != null)
+        {
+            transformationEffect.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+
+            transformationEffect.Play();
+        }
     }
 }
